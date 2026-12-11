@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind — Lost something? Find it here.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span> CampusFind</a>
+  <nav><a href="#browse">Browse items</a><a href="#how">How it works</a></nav>
+  <div class="account"><span id="welcome"></span><button class="btn btn-quiet" id="loginOpen">Log in</button><button class="btn btn-primary" id="signupOpen">Create account</button><button class="btn btn-quiet hidden" id="logoutBtn">Log out</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">A LITTLE HELP GOES A LONG WAY</span>
+    <h1>Lost something on campus?<br><em>Let’s bring it back.</em></h1>
+    <p>A friendly campus community where lost things find their way home. Report an item, browse discoveries, and reconnect.</p>
+    <div class="hero-actions"><button class="btn btn-primary" id="reportOpen">＋ Report an item</button><a class="btn btn-glass" href="#browse">Explore found items ↗</a></div>
+    <div class="trust-line">✦ Student community&nbsp;&nbsp; · &nbsp;&nbsp;Simple & secure&nbsp;&nbsp; · &nbsp;&nbsp;Made for campus</div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="float-card card-one">🎧 <span>Headphones</span></div><div class="float-card card-two">🔑 <span>Keys found!</span></div><div class="hero-blob">🎒</div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+</section>
+<section class="stats"><div><b>One campus</b><span>One helpful community</span></div><div><b>Report in minutes</b><span>Share the details</span></div><div><b>Reconnect</b><span>Contact the finder</span></div></section>
+<section id="browse" class="browse-section">
+ <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY BOARD</span><h2>Recently found items</h2><p>Take a look. Your missing item might be right here.</p></div><button class="btn btn-primary" id="reportOpen2">＋ Post a found item</button></div>
+ <div class="filters"><input id="searchInput" placeholder="⌕  Search item, place or description…"><select id="categoryFilter"><option value="all">All categories</option><option>Electronics</option><option>Books & Notes</option><option>Clothing</option><option>Accessories</option><option>Keys & Cards</option><option>Bags</option><option>Other</option></select><select id="sortFilter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+ <div id="itemsGrid" class="items-grid"><div class="empty">Loading campus discoveries…</div></div>
+</section>
+<section id="how" class="how-section"><span class="eyebrow">THREE SIMPLE STEPS</span><h2>Good things find their way back.</h2><div class="steps"><article><div>01</div><h3>Spot a found item</h3><p>Share what you found with a clear description and location.</p></article><article><div>02</div><h3>Browse the board</h3><p>Search by category, keywords, and the latest listings.</p></article><article><div>03</div><h3>Reconnect</h3><p>Log in to view contact details and coordinate safely.</p></article></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✦</span> CampusFind</a><span>Helping campus belongings find their way home.</span><span>© 2026 CampusFind</span></footer>
+
+<div class="modal hidden" id="authModal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">WELCOME TO CAMPUSFIND</div><h2 id="authTitle">Log in</h2><form id="authForm"><div id="signupFields" class="hidden"><label>Full name<input name="name" autocomplete="name"></label><label>College ID<input name="collegeId"></label><label>Phone number<input name="phone" inputmode="numeric" maxlength="10"></label></div><label>College email<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label><label id="termsRow" class="check hidden"><input type="checkbox" name="acceptedTerms"> I agree to the <a href="#" id="termsOpen">Terms & Safety Rules</a>.</label><button class="btn btn-primary full" id="authSubmit">Log in</button></form><p class="switch-auth" id="authSwitch">New here? <a href="#" id="switchMode">Create an account</a></p><p class="form-message" id="authMessage"></p></div></div>
+
+<div class="modal hidden" id="reportModal"><div class="modal-box wide"><button class="close" data-close>×</button><div class="eyebrow">HELP SOMEONE RECONNECT</div><h2>Report a found item</h2><form id="reportForm" enctype="multipart/form-data"><div class="form-grid"><label>Item name<input name="name" required placeholder="e.g. Blue water bottle"></label><label>Category<select name="category" required><option value="">Choose category</option><option>Electronics</option><option>Books & Notes</option><option>Clothing</option><option>Accessories</option><option>Keys & Cards</option><option>Bags</option><option>Other</option></select></label><label>Where was it found?<input name="location" required placeholder="e.g. Library, 2nd floor"></label><label>Date found<input name="itemDate" type="date" required></label><label class="span-two">Description<textarea name="description" rows="3" required placeholder="Colour, brand, identifying details…"></textarea></label><label class="span-two">Photo (optional, JPG/PNG/WEBP, max 3 MB)<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label></div><button class="btn btn-primary full">Publish found item</button><p class="form-message" id="reportMessage"></p></form></div></div>
+
+<div class="modal hidden" id="detailModal"><div class="modal-box"><button class="close" data-close>×</button><div id="detailContent"></div></div></div>
+<div class="modal hidden" id="termsModal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow">CAMPUS COMMUNITY</div><h2>Terms & Safety Rules</h2><ul class="rules"><li>Post only genuine lost-and-found information.</li><li>Do not publish passwords, private documents, or sensitive personal information.</li><li>Meet in a safe, public campus location when returning an item.</li><li>Verify ownership before handing over an item.</li><li>Do not use the platform to harass, scam, or impersonate anyone.</li><li>Remove your listing once the item has been returned.</li></ul></div></div>
+
+<button class="kiki-launch" id="kikiLaunch" aria-label="Open Kiki assistant"><span class="kiki-face">૮ ˶ᵔ ᵕ ᵔ˶ ა</span><span>Kiki</span><i></i></button>
+<div class="kiki-panel hidden" id="kikiPanel"><div class="kiki-head"><div class="kiki-avatar">૮ ˶ᵔ ᵕ ᵔ˶ ა</div><div><b>Kiki</b><small>Your CampusFind buddy</small></div><button id="kikiClose">×</button></div><div class="kiki-chat" id="kikiChat"><div class="bubble bot">Hiii! I'm Kiki ✨ Need help finding something or reporting an item?</div></div><div class="quick-prompts"><button data-question="How do I report an item?">Report an item</button><button data-question="How do I find my lost item?">Find my item</button><button data-question="How do I contact a finder?">Contact finder</button></div><form id="kikiForm"><input id="kikiInput" placeholder="Ask Kiki anything…"><button>➤</button></form></div>
+<script src="app.js"></script>
+</body></html>
